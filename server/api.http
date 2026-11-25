@@ -1,0 +1,133 @@
+@baseUrl = http://localhost:5000/api
+
+### Login as admin
+# @name loginAdmin
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{
+  "email": "admin@othub.com",
+  "password": "Password@123"
+}
+
+### Login as manager (Machining)
+# @name loginManager
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{
+  "email": "manager.machining@othub.com",
+  "password": "Password@123"
+}
+
+### Login as employee
+# @name loginEmployee
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{
+  "email": "ravi@othub.com",
+  "password": "Password@123"
+}
+
+### Current user profile
+GET {{baseUrl}}/auth/me
+Authorization: Bearer {{loginEmployee.response.body.token}}
+
+### Create a user (admin only)
+POST {{baseUrl}}/users
+Authorization: Bearer {{loginAdmin.response.body.token}}
+Content-Type: application/json
+
+{
+  "name": "New Employee",
+  "email": "new.employee@othub.com",
+  "password": "Password@123",
+  "role": "employee",
+  "department": "Machining",
+  "weeklyOtCapHours": 12
+}
+
+### List users
+GET {{baseUrl}}/users
+Authorization: Bearer {{loginAdmin.response.body.token}}
+
+### Set an employee's weekly OT cap
+PATCH {{baseUrl}}/users/REPLACE_USER_ID/ot-cap
+Authorization: Bearer {{loginAdmin.response.body.token}}
+Content-Type: application/json
+
+{
+  "weeklyOtCapHours": 15
+}
+
+### Create a slot (manager only)
+POST {{baseUrl}}/slots
+Authorization: Bearer {{loginManager.response.body.token}}
+Content-Type: application/json
+
+{
+  "title": "Weekend dispatch push",
+  "date": "2027-01-09",
+  "startTime": "18:00",
+  "endTime": "21:00",
+  "headcountRequired": 3
+}
+
+### List slots (role scoped)
+GET {{baseUrl}}/slots?status=open
+Authorization: Bearer {{loginEmployee.response.body.token}}
+
+### Get a single slot
+GET {{baseUrl}}/slots/REPLACE_SLOT_ID
+Authorization: Bearer {{loginEmployee.response.body.token}}
+
+### Edit a slot
+PATCH {{baseUrl}}/slots/REPLACE_SLOT_ID
+Authorization: Bearer {{loginManager.response.body.token}}
+Content-Type: application/json
+
+{
+  "headcountRequired": 4
+}
+
+### Cancel a slot
+POST {{baseUrl}}/slots/REPLACE_SLOT_ID/cancel
+Authorization: Bearer {{loginManager.response.body.token}}
+
+### Employee signs up for a slot
+POST {{baseUrl}}/slots/REPLACE_SLOT_ID/signups
+Authorization: Bearer {{loginEmployee.response.body.token}}
+
+### Manager lists signups for a slot
+GET {{baseUrl}}/slots/REPLACE_SLOT_ID/signups
+Authorization: Bearer {{loginManager.response.body.token}}
+
+### Manager approves or rejects a signup
+PATCH {{baseUrl}}/signups/REPLACE_SIGNUP_ID/decision
+Authorization: Bearer {{loginManager.response.body.token}}
+Content-Type: application/json
+
+{
+  "decision": "approve"
+}
+
+### Employee withdraws a signup
+DELETE {{baseUrl}}/signups/REPLACE_SIGNUP_ID
+Authorization: Bearer {{loginEmployee.response.body.token}}
+
+### Employee's own signup history
+GET {{baseUrl}}/me/signups
+Authorization: Bearer {{loginEmployee.response.body.token}}
+
+### Employee's current weekly OT summary
+GET {{baseUrl}}/me/weekly-summary
+Authorization: Bearer {{loginEmployee.response.body.token}}
+
+### Monthly OT report
+GET {{baseUrl}}/reports/monthly?month=2027-01
+Authorization: Bearer {{loginManager.response.body.token}}
+
+### Audit log (admin only)
+GET {{baseUrl}}/audit-logs?page=1&limit=20
+Authorization: Bearer {{loginAdmin.response.body.token}}
