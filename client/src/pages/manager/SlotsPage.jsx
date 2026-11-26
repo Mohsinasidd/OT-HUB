@@ -109,9 +109,14 @@ export default function SlotsPage() {
                 </td>
                 <td>
                   {slot.status !== 'cancelled' && (
-                    <button type="button" className="btn btn-danger" onClick={() => handleCancel(slot._id)}>
-                      Cancel
-                    </button>
+                    <div className="button-row">
+                      <Link to={`/slots/${slot._id}/edit`} className="btn btn-secondary">
+                        Edit
+                      </Link>
+                      <button type="button" className="btn btn-danger" onClick={() => handleCancel(slot._id)}>
+                        Cancel
+                      </button>
+                    </div>
                   )}
                 </td>
               </tr>

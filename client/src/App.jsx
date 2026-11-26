@@ -6,6 +6,7 @@ import LoginPage from './pages/LoginPage';
 import OpenSlotsPage from './pages/employee/OpenSlotsPage';
 import MyOTPage from './pages/employee/MyOTPage';
 import CreateSlotPage from './pages/manager/CreateSlotPage';
+import EditSlotPage from './pages/manager/EditSlotPage';
 import SlotsPage from './pages/manager/SlotsPage';
 import SlotDetailPage from './pages/manager/SlotDetailPage';
 import UsersPage from './pages/admin/UsersPage';
@@ -54,6 +55,14 @@ export default function App() {
             element={
               <ProtectedRoute roles={['manager']}>
                 <SlotDetailPage />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="slots/:id/edit"
+            element={
+              <ProtectedRoute roles={['manager']}>
+                <EditSlotPage />
               </ProtectedRoute>
             }
           />

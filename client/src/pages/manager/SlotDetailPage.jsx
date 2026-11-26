@@ -57,7 +57,14 @@ export default function SlotDetailPage() {
       <p>
         <Link to="/">&larr; Back to slots</Link>
       </p>
-      <h1>{slot.title}</h1>
+      <div className="page-header">
+        <h1>{slot.title}</h1>
+        {slot.status !== 'cancelled' && (
+          <Link to={`/slots/${slot._id}/edit`} className="btn btn-secondary" style={{ marginTop: 0 }}>
+            Edit slot
+          </Link>
+        )}
+      </div>
       <p className="muted">
         {slot.department} &middot; {slot.date} &middot; {slot.startTime} - {slot.endTime} &middot;{' '}
         <StatusBadge status={slot.status} /> &middot; {slot.approvedCount}/{slot.headcountRequired}{' '}
